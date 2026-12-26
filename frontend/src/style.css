@@ -1,0 +1,26 @@
+body { font-family: system-ui, sans-serif; margin: 0; background: #f4f7f8; color: #17252a; }
+main { max-width: 960px; margin: auto; padding: 16px; }
+.login { max-width: 320px; }
+nav, form { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; }
+.login form { flex-direction: column; align-items: stretch; }
+label { display: grid; text-transform: capitalize; font-size: 14px; }
+input, select, button { padding: 8px; font: inherit; border: 1px solid #b7c6cc; border-radius: 6px; }
+button { background: #0f6e78; color: white; cursor: pointer; }
+.scroll { overflow-x: auto; margin-top: 12px; }
+table { width: 100%; border-collapse: collapse; background: white; }
+th, td { padding: 8px; border-bottom: 1px solid #dde5e8; text-align: left; text-transform: none; }
+th { text-transform: capitalize; }
+.error { color: #b00020; }
+.cards { display: flex; flex-wrap: wrap; gap: 12px; } .cards div { display: grid; background: white; padding: 16px; min-width: 150px; border-radius: 8px; text-transform: capitalize; } .cards b { font-size: 28px; }
+header { display: flex; align-items: center; gap: 12px; padding: 10px 16px; background: #0b525b; color: white; }
+header strong { flex: 1; }
+.layout { display: flex; align-items: flex-start; }
+.layout nav { flex-direction: column; flex-wrap: nowrap; align-items: stretch; width: 190px; flex-shrink: 0; min-height: calc(100vh - 60px); padding: 12px; background: white; border-right: 1px solid #dde5e8; }
+.layout nav button { background: transparent; color: #17252a; border: 0; text-align: left; }
+.layout nav button:hover { background: #e3f1f2; }
+.layout nav button.active { background: #0f6e78; color: white; }
+.layout main { flex: 1; min-width: 0; max-width: none; margin: 0; }
+.hero { background: linear-gradient(135deg, #0b525b, #1497a3); color: white; padding: 32px; border-radius: 12px; margin-bottom: 16px; }
+.cards .tile { display: grid; gap: 4px; width: 200px; text-align: left; background: white; color: #17252a; border: 1px solid #dde5e8; box-shadow: 0 2px 8px #0001; }
+.tile:hover { transform: translateY(-3px); border-color: #0f6e78; }
+@media (max-width: 700px) { header span { display: none; } .layout nav { width: 150px; } }

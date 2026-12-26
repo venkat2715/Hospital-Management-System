@@ -46,3 +46,17 @@ class FlowTests(APITestCase):
         self.assertEqual(self.client.delete(f"/api/patients/{pid}/").status_code, 400)
         new = Patient.objects.create(name="Ravi", date_of_birth="1995-05-05", phone="9111111111", gender="M")
         self.assertEqual(self.client.delete(f"/api/patients/{new.id}/").status_code, 204)
+
+    def test_new_modules(self):
+        m = self.client.post("/api/medicines/", {"name": "Para", "stock": 1, "price": 5}).data["id"]
+        self.assertEqual(self.client.post(f"/api/medicines/{m}/dispense/").status_code, 200)
+        self.assertEqual(self.client.post(f"/api/medicines/{m}/dispense/").status_code, 400)
+        self.assertEqual(self.client.get("/api/staff/").status_code, 403)
+        self.assertEqual(self.client.get("/api/summary/").data["patients"], 1)
+
+    def test_admin_adds_doctor(self):
+        body = {"username": "drnew", "password": "Str0ng-pass-99", "specialization": "ENT", "fee": 300}
+        self.assertEqual(self.client.post("/api/doctors/", body).status_code, 403)
+        self.client.force_authenticate(User.objects.create_user("boss", password="x", role="admin"))
+        self.assertEqual(self.client.post("/api/doctors/", body).status_code, 201)
+        self.assertEqual(User.objects.get(username="drnew").role, "doctor")
