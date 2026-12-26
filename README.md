@@ -1,19 +1,38 @@
-# Hospital Management API
-Django REST Framework. Uses SQLite locally, PostgreSQL when `DB_NAME` is set.
+# Hospital Management System
 
-## Run
-    python -m venv venv && source venv/bin/activate   # Windows: venv\Scripts\activate
+A full-stack web app for managing patients, doctors, appointments and hospital services.
+
+## Features
+- Login with admin, doctor and receptionist roles
+- Patient records with search, and doctor management
+- Appointment booking and cancellation, with no double booking
+- Consultations, billing, pharmacy, laboratory, emergency and bed management
+- Staff list, notifications, dashboard and summary reports
+
+## Tech stack
+React, Vite, Django, Django REST Framework, SQLite (can be configured for PostgreSQL)
+
+## Run locally
+Backend:
+
+    python -m venv venv
+    venv\Scripts\activate
     pip install -r requirements.txt
     python manage.py migrate
     python manage.py createsuperuser
     python manage.py runserver
-In /admin/, set your superuser's role to admin and add doctor and receptionist users.
-Get a token: POST username and password to /api/login/, then send `Authorization: Token <key>`.
 
-## Design decisions
-- A partial unique index stops double booking, even with concurrent requests.
-- Role checks and per-doctor filtering happen on the server.
-- Times are UTC.
+Set your user's role to admin:
 
-## Learning demo only
-Do not store real patient data.
+    python manage.py shell -c "from core.models import User; User.objects.filter(username='YOUR_USERNAME').update(role='admin')"
+
+Frontend (in a second terminal):
+
+    cd frontend
+    npm install
+    npm run dev
+
+Open http://localhost:5173/hospital-management-system/
+
+## Note
+A learning project. Do not use it with real patient data.
