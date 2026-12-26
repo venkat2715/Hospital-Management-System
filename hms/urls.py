@@ -12,3 +12,13 @@ for name, view in [("medicines", api.Medicines), ("labtests", api.LabTests), ("e
     r.register(name, view, basename=name)
 
 urlpatterns = [path("admin/", admin.site.urls), path("api/login/", obtain_auth_token), path("api/me/", api.me), path("api/summary/", api.summary), path("api/", include(r.urls))]
+
+from django.db import connection
+from django.http import JsonResponse
+
+def health(request):
+    with connection.cursor() as cursor:
+        cursor.execute("SELECT 1")
+    return JsonResponse({"status": "ok"})
+
+urlpatterns.append(path("api/health/", health))
